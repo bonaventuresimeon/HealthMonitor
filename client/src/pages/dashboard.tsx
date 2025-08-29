@@ -2,7 +2,7 @@ import { Sidebar } from "@/components/sidebar";
 import { StatsOverview } from "@/components/stats-overview";
 import { AlertsPanel } from "@/components/alerts-panel";
 import { HealthTrendsChart } from "@/components/health-trends-chart";
-import { PatientCard } from "@/components/patient-card";
+import { PatientSwiper } from "@/components/patient-swiper";
 import { IoTDeviceStatus } from "@/components/iot-device-status";
 import { AdvancedFooter } from "@/components/advanced-footer";
 import { useQuery } from "@tanstack/react-query";
@@ -109,11 +109,7 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="mobile-card-grid gap-4 md:gap-6">
-              {patients.map((patient) => (
-                <PatientCard key={patient.id} patient={patient} />
-              ))}
-            </div>
+            <PatientSwiper patients={patients} />
 
             <IoTDeviceStatus />
           </div>
