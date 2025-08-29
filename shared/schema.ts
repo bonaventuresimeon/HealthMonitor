@@ -13,6 +13,8 @@ export const patients = pgTable("patients", {
   bloodPressure: text("blood_pressure"),
   temperature: text("temperature"),
   oxygenLevel: integer("oxygen_level"),
+  disease: text("disease"),
+  symptoms: jsonb("symptoms"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

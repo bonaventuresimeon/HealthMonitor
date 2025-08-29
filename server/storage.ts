@@ -112,6 +112,8 @@ export class MemStorage implements IStorage {
         bloodPressure,
         temperature,
         oxygenLevel,
+        disease: disease.name || null,
+        symptoms: disease.symptoms as any,
         createdAt: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000), // Random time in last 7 days
       };
 

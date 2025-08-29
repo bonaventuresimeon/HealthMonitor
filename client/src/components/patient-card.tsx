@@ -62,6 +62,11 @@ export function PatientCard({ patient }: PatientCardProps) {
           <h4 className="font-semibold" data-testid={`text-patient-name-${patient.id}`}>{patient.name}</h4>
           <p className="text-sm text-muted-foreground" data-testid={`text-patient-id-${patient.id}`}>Patient ID: #{patient.id}</p>
           <p className="text-xs text-muted-foreground">{patient.age}, {patient.gender}</p>
+          {patient.disease && (
+            <p className="text-xs font-medium text-destructive" data-testid={`text-patient-disease-${patient.id}`}>
+              {patient.disease}
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-1">
           <div className={`w-3 h-3 rounded-full ${statusColors.dot}`}></div>
@@ -112,6 +117,24 @@ export function PatientCard({ patient }: PatientCardProps) {
           </span>
         </div>
       </div>
+
+      {/* Disease Symptoms */}
+      {patient.symptoms && Array.isArray(patient.symptoms) && patient.symptoms.length > 0 && (
+        <div className="mt-4 p-3 bg-muted rounded-lg">
+          <h5 className="text-sm font-medium mb-2 text-muted-foreground">Symptoms</h5>
+          <div className="flex flex-wrap gap-1">
+            {patient.symptoms.map((symptom, index) => (
+              <span 
+                key={index}
+                className="inline-block px-2 py-1 bg-destructive/10 text-destructive text-xs rounded-md"
+                data-testid={`text-symptom-${patient.id}-${index}`}
+              >
+                {String(symptom)}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="mt-4 flex gap-2">
         <Button 
