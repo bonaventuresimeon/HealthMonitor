@@ -7,15 +7,18 @@ import {
   Settings,
   Activity
 } from "lucide-react";
+import { Link, useLocation } from "wouter";
 
 export function Sidebar() {
+  const [location] = useLocation();
+
   const navItems = [
-    { icon: ChartLine, label: "Dashboard", active: true },
-    { icon: Users, label: "Patients" },
-    { icon: Wifi, label: "IoT Devices" },
-    { icon: AlertTriangle, label: "Alerts" },
-    { icon: BarChart3, label: "Analytics" },
-    { icon: Settings, label: "Settings" },
+    { icon: ChartLine, label: "Dashboard", href: "/", active: location === "/" },
+    { icon: Users, label: "Patients", href: "/patients", active: location === "/patients" },
+    { icon: Wifi, label: "IoT Devices", href: "/iot-devices", active: location === "/iot-devices" },
+    { icon: AlertTriangle, label: "Alerts", href: "/alerts", active: location === "/alerts" },
+    { icon: BarChart3, label: "Analytics", href: "/analytics", active: location === "/analytics" },
+    { icon: Settings, label: "Settings", href: "/settings", active: location === "/settings" },
   ];
 
   return (
@@ -36,9 +39,9 @@ export function Sidebar() {
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
-              <a
+              <Link
                 key={item.label}
-                href="#"
+                href={item.href}
                 className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-300 hover:transform hover:scale-105 ${
                   item.active
                     ? "bg-white bg-opacity-20"
@@ -48,7 +51,7 @@ export function Sidebar() {
               >
                 <Icon className="h-5 w-5" />
                 <span>{item.label}</span>
-              </a>
+              </Link>
             );
           })}
         </nav>

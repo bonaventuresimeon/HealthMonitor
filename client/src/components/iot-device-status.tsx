@@ -1,13 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { Activity, Thermometer, Droplet, Heart } from "lucide-react";
 import { type IoTDevice } from "@shared/schema";
+import { type StatsResponse } from "@shared/types";
 
 export function IoTDeviceStatus() {
   const { data: devices = [], isLoading } = useQuery<IoTDevice[]>({
     queryKey: ["/api/devices"],
   });
 
-  const { data: stats } = useQuery({
+  const { data: stats } = useQuery<StatsResponse>({
     queryKey: ["/api/stats"],
   });
 
@@ -104,7 +105,7 @@ export function IoTDeviceStatus() {
         <div className="flex items-center gap-2">
           <div className="w-2 h-2 bg-secondary rounded-full animate-pulse"></div>
           <span className="text-sm text-secondary font-medium" data-testid="text-devices-online">
-            {stats?.onlineDevices || 247} Devices Online
+            {stats?.onlineDevices || 0} Devices Online
           </span>
         </div>
       </div>

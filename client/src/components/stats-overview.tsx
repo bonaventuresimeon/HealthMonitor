@@ -1,8 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { UserCheck, AlertTriangle, Wifi, Database } from "lucide-react";
+import { type StatsResponse } from "@shared/types";
 
 export function StatsOverview() {
-  const { data: stats, isLoading } = useQuery({
+  const { data: stats, isLoading } = useQuery<StatsResponse>({
     queryKey: ["/api/stats"],
   });
 
@@ -21,7 +22,7 @@ export function StatsOverview() {
   const statCards = [
     {
       title: "Active Patients",
-      value: stats?.activePatients || 1247,
+      value: stats?.activePatients || 100,
       change: "+12% from last week",
       icon: UserCheck,
       color: "primary",
@@ -29,7 +30,7 @@ export function StatsOverview() {
     },
     {
       title: "Critical Alerts",
-      value: stats?.criticalAlerts || 7,
+      value: stats?.criticalAlerts || 0,
       change: "Requires immediate attention",
       icon: AlertTriangle,
       color: "destructive",
@@ -37,7 +38,7 @@ export function StatsOverview() {
     },
     {
       title: "Device Connectivity",
-      value: stats?.deviceConnectivity || "98.3%",
+      value: stats?.deviceConnectivity || "0%",
       change: "Excellent network status",
       icon: Wifi,
       color: "secondary",
@@ -45,7 +46,7 @@ export function StatsOverview() {
     },
     {
       title: "Data Processing",
-      value: stats?.dataPoints || "2.4M",
+      value: stats?.dataPoints || "0",
       change: "Points processed today",
       icon: Database,
       color: "accent",
